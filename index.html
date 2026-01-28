@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Web Layout</title>
+
+    <style>
+        /* Container */
+        .container {
+            display: flex;
+            width: 100%;
+        }
+
+        /* Article */
+        article {
+            padding: 20px;
+            width: 70%;
+            background-color: #FFEEF2; /* Soft baby pink */
+            min-height: 300px;
+            color: #5A4A6F; /* Dusty lavender text for contrast */
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 30%;
+            background: #D7F9F1; /* Light mint green */
+            padding: 20px;
+        }
+
+        .sidebar ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .sidebar ul li a {
+            display: block;
+            padding: 10px;
+            text-decoration: none;
+            color: #5A4A6F; /* Dusty lavender text */
+            border-radius: 10px; /* Rounded edges for cuteness */
+            margin: 6px 0;
+            transition: 0.2s ease;
+        }
+
+        .sidebar ul li a:hover {
+            background: #FFF9D7; /* Pale butter yellow */
+            color: #5A4A6F;
+            transform: translateX(3px); /* Subtle hover slide effect */
+        }
+
+        /* Top Navigation */
+        ul.nav {
+            display: flex;
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            background-color: #FFF9D7; /* Pale butter yellow */
+            border-bottom: 3px solid #FFDAB9; /* Peach accent border */
+        }
+
+        ul.nav li {
+            position: relative;
+        }
+
+        ul.nav li a {
+            display: block;
+            color: #5A4A6F; /* Dusty lavender text */
+            padding: 14px 16px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        ul.nav li a:hover {
+            background-color: #FFDAB9; /* Soft peach */
+            color: #5A4A6F;
+        }
+
+        /* Dropdown */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #FFF9D7; /* Pale butter yellow */
+            min-width: 160px;
+            z-index: 1;
+            border-radius: 10px; /* Rounded edges */
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08); /* Soft shadow */
+            border: 1px solid #FFDAB9;
+        }
+
+        .dropdown-content a {
+            padding: 12px 16px;
+            display: block;
+            color: #5A4A6F;
+            border-radius: 8px;
+            margin: 3px 5px;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #FFDAB9; /* Soft peach */
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* Header */
+        header {
+            background-color: #FFC8DD; /* Blush pink */
+            padding: 10px 5px;
+            text-align: center;
+            font-size: 35px;
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.15); /* Soft text shadow */
+        }
+
+        header h3 {
+            margin: 5px 0;
+            font-size: 18px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #CBC3E3; /* Soft lavender */
+            padding: 8px 5px;
+            text-align: center;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            font-weight: 500;
+        }
+
+        /* Extra styling for content sections */
+        .quiz-container, .goal {
+            background-color: rgba(255,255,255,0.7);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+
+        .skill-focus, .quiz-info {
+            font-style: italic;
+            color: #E687A5; /* Soft rose */
+            font-weight: 500;
+        }
+
+        .matching-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+        }
+
+        .matching-table th, .matching-table td {
+            border: 1px solid #D7F9F1;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .matching-table th {
+            background-color: #D7F9F1;
+            color: #5A4A6F;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>SDIHS</h2>
+    <h3 style="font-size:18px;">Santo Domingo Integrated High School</h3>
+</header>
+
+<!-- TOP NAVIGATION -->
+<ul class="nav">
+    <li><a href="#" onclick="loadContent('home')">Home</a></li>
+
+    <!-- ACTIVITIES DROPDOWN -->
+    <li class="dropdown">
+        <a href="#">Activities</a>
+        <div class="dropdown-content">
+            <a href="#" onclick="loadContent('activity1')">Activity 1</a>
+            <a href="#" onclick="loadContent('activity2')">Activity 2</a>
+            <a href="#" onclick="loadContent('activity3')">Activity 3</a>
+
+        </div>
+          
+        </div>
+    </li>
+
+    <!-- ASSESSMENT DROPDOWN -->
+    <li class="dropdown">
+        <a href="#">Assessment</a>
+        <div class="dropdown-content">
+            <a href="#" onclick="loadContent('assessment1')">Assessment 1</a>
+            <a href="#" onclick="loadContent('assessment2')">Assessment 2</a>
+            <a href="#" onclick="loadContent('assessment3')">Assessment 3</a>
+        </div>
+    </li>
+<!-- REFERENCES DROPDOWN -->
+    <li class="dropdown">
+        <a href="#">References</a>
+        <div class="dropdown-content">
+            <a href="#" onclick="loadContent('reference1')">Reference </a>
+        </div>
+    </li>
+        </div>
+    </li>
+
+    <!-- ABOUT DROPDOWN -->
+    <li class="dropdown">
+        <a href="#">About</a>
+        <div class="dropdown-content">
+            <a href="#" onclick="loadContent('about')">Group Members</a>
+        </div>
+    </li>
+</ul>
+
+
+<section>
+    <div class="container">
+
+        <!-- SIDEBAR -->
+        <nav class="sidebar">
+            <ul>
+                <li><a href="#" onclick="loadContent('content')">Content</a></li>
+                <li><a href="#" onclick="loadContent('performance')">Performance Standard</a></li>
+                <li><a href="#" onclick="loadContent('standard')">Content Standard</a></li>
+                <li><a href="#" onclick="loadContent('competencies')">Learning Competencies</a></li>
+                <li><a href="#" onclick="loadContent('objectives')">Objectives</a></li>
+            </ul>
+        </nav>
+
+        <!-- MAIN CONTENT -->
+        <article id="content">
+            <h1>Welcome SDIHS</h1>
+             <p> Santo Domingo Integrated High School </p>
+        </article>
+
+    </div>
+</section>
+
+<footer>
+    <p>© Forth Year Students Batch 2025-2026</p>
+</footer>
+
+<script>
+function loadContent(section) {
+
+    const content = document.getElementById("content");
+
+    if (section === "home") {
+        content.innerHTML = `
+            <h2>Mission</h2>
+            <p>The mission of ICT is to deliver reliable, secure, and innovative technological solutions.</p>
+
+            <h2>Vision</h2>
+            <p>To create a digitally connected and empowered learning environment.</p>
+
+            <h2>Core Values</h2>
+            <p>
+                MAKA-Diyos<br>
+                MAKA-Tao<br>
+                MAKA-Kalikasan<br>
+                MAKA-Bansa
+            </p>
+        `;
+    }
+
+    else if (section === "about") {
+        content.innerHTML = `
+            <h2>Group Members</h2>
+            <ul>
+                <li><a href="https://www.facebook.com/Julleeyy" target="_blank">Bobis, Julie</a></li>
+                <li><a href="https://www.facebook.com/eldreynemarr.esplana" target="_blank">Esplana, Eldreyne</a></li>
+                <li><a href="https://www.facebook.com/share/1G3qc2rxeH/" target="_blank">Espinas, Xyrille </a></li>
+                <li><a href="https://www.facebook.com/gkiesha?mibextid=ZbWKwL" target="_blank">Gallard, Kiesha</a></li>
+                <li><a href="https://www.facebook.com/rymee.june?mibextid=ZbWKwL" target="_blank">Navarrete, Rymee June</a></li>
+            </ul>
+        `;
+    }
+
+    else if (section === "activity1") {
+        content.innerHTML = `
+            <h1>ACTIVITY 1: CREATE A FORMATTED SCHOOL REPORT</h1
+            <p> <div class="goal">
+            <strong>Goal:</strong> Master basic formatting tools and document organization.
+        </div>
+
+        <h3>Task Requirements:</h3>
+        <ol>
+            <li>Write a 1-page report on a topic of your choice (e.g., "Benefits of Renewable Energy").</li>
+            <li>Apply formatting:
+                <ul>
+                    <li>Use Heading 1 for the title, Heading 2 for section titles, and normal text for body content.</li>
+                    <li>Set margins to 1 inch (2.54 cm) and line spacing to 1.5.</li>
+                    <li>Add at least one image related to the topic, with a caption and proper alignment.</li>
+                    <li>Include a bulleted list of key points and a numbered list of recommendations.</li>
+                    <li>Insert a page break and add a footer with your name and page number.</li>
+                </ul>
+            </li>
+        </ol>
+
+        <p><span class="skill-focus">Skill Focus:</span> Text formatting, inserting media, lists, page setup, headers/footers. </p>
+        `;
+    }
+
+    else if (section === "activity2") {
+        content.innerHTML = `
+            <h1>ACTIVITY 2: BUILD A PERSONAL BUDGET DOCUMENT WITH TABLES</h1>
+        <p>  <div class="goal">
+            <strong>Goal:</strong> Learn to create and format tables, plus use basic calculation tools (if available).
+        </div>
+
+        <h3>Task Requirements:</h3>
+        <ol>
+            <li>Create a monthly budget table with columns for "Expense Category," "Projected Cost," "Actual Cost," and "Difference."</li>
+            <li>Include rows for categories like rent, food, transportation, utilities, and savings.</li>
+            <li>Format the table:
+                <ul>
+                    <li>Add bold headers with a colored background.</li>
+                    <li>Align numbers to the right and apply currency formatting.</li>
+                    <li>Use borders to separate cells clearly.</li>
+                </ul>
+            </li>
+            <li>If using software with calculation features (e.g., MS Word’s table formulas or Google Docs with linked Sheets), add a row to calculate total projected and actual costs.</li>
+            <li>Write a short paragraph below the table summarizing your budget findings.</li>
+        </ol>
+
+        <p><span class="skill-focus">Skill Focus:</span> Table creation/formatting, number formatting, basic calculations, content organization. </p>
+        `;
+    }
+    
+    else if (section === "activity3") {
+        content.innerHTML = `
+            <h1>ACTIVITY 3: DESIGN A FLYER WITH A TABLE OF CONTENTS</h1>
+        <p> <div class="goal">
+            <strong>Goal:</strong> Practice advanced layout, styles, and automated features.
+        </div>
+
+        <h3>Task Requirements:</h3>
+        <ol>
+            <li>Create a 2-page document for a "School Club Fair" – Page 1 as a promotional flyer, Page 2 as a list of clubs.</li>
+            <li>For Page 1 (Flyer):
+                <ul>
+                    <li>Use different font sizes and colors for headings and details.</li>
+                    <li>Insert shapes (e.g., banners, boxes) to highlight key information.</li>
+                    <li>Add a watermark with your school’s name.</li>
+                </ul>
+            </li>
+            <li>For Page 2 (Club List):
+                <ul>
+                    <li>Apply Heading 1 for the page title, Heading 2 for each club category, and Heading 3 for individual club names.</li>
+                    <li>Insert an automated table of contents at the top of Page 2 that links to each club entry.</li>
+                    <li>Use columns to arrange club details neatly.</li></p>
+        `;
+    }
+
+    else if (section === "assessment1") {
+        content.innerHTML = `
+            <h1>TLE Assessment Quiz: Word Processing System</h1>
+            <p>
+
+    <!-- QUIZ 1 -->
+    <div class="quiz-container">
+        <h2>QUIZ 1: BASIC TOOLS & FORMATTING SUMMATIVE QUIZ</h2>
+        <div class="quiz-info">
+            <span>Total Points:</span> 25 | <span>Duration:</span> 20 mins<br>
+            <span>Target:</span> Learners who have completed introductory lessons on formatting and basic features
+        </div>
+
+        <h3>PART A: MULTIPLE CHOICE (1 point each)</h3>
+        <div class="question-block">
+            <p><strong>1.</strong> Which keyboard shortcut is used to save a document?</p>
+            <ul>
+                <li>A) Ctrl + C</li>
+                <li>B) Ctrl + S</li>
+                <li>C) Ctrl + P</li>
+                <li>D) Ctrl + N</li>
+            </ul>
+        </div>
+
+        <div class="question-block">
+            <p><strong>2.</strong> What does "1.5 line spacing" mean?</p>
+            <ul>
+                <li>A) Lines are spaced 1.5 inches apart</li>
+                <li>B) There is 1.5 times more space between lines than single spacing</li>
+                <li>C) Only every 1.5 lines are visible</li>
+                <li>D) Lines are aligned to the 1.5-inch mark on the ruler</li>
+            </ul>
+        </div>
+
+        <div class="question-block">
+            <p><strong>3.</strong> Which style is typically used for main chapter or section titles?</p>
+            <ul>
+                <li>A) Normal Text</li>
+                <li>B) Heading 1</li>
+                <li>C) Heading 3</li>
+                <li>D) Subtitle Style</li>
+            </ul>
+        </div>
+
+        <div class="question-block">
+            <p><strong>4.</strong> To make text appear slanted, which formatting option do you use?</p>
+            <ul>
+                <li>A) Bold</li>
+                <li>B) Underline</li>
+                <li>C) Italic</li>
+                <li>D) Strike-through</li>
+            </ul>
+        </div>
+
+        <div class="question-block">
+            <p><strong>5.</strong> Where would you go to change the paper orientation from "Portrait" to "Landscape"?</p>
+            <ul>
+                <li>A) Home Tab → Font Group</li>
+                <li>B) Insert Tab → Pages Group</li>
+                <li>C) Layout Tab → Page Setup Group</li>
+                <li>D) Review Tab → Proofing Group</li>
+            </ul>
+        </div>
+
+        <h3>PART B: TRUE OR FALSE (1 point each)</h3>
+        <p>Write T for True and F for False.</p>
+        <div class="question-block">
+            <p><strong>6.</strong> You can only insert images from your computer into a word processing document.</p>
+        </div>
+        <div class="question-block">
+            <p><strong>7.</strong> Margins control the space between lines of text.</p>
+        </div>
+        <div class="question-block">
+            <p><strong>8.</strong> The "Find and Replace" feature lets you change multiple instances of a word at once.</p>
+        </div>
+        <div class="question-block">
+            <p><strong>9.</strong> Headers appear at the bottom of each page.</p>
+        </div>
+        <div class="question-block">
+            <p><strong>10.</strong> A bulleted list is best used for items that need to be in a specific order.</p>
+        </div>
+
+        <h3>PART C: SHORT ANSWER (3 points each)</h3>
+        <div class="question-block">
+            <p><strong>11.</strong> Explain the difference between a page break and a section break.</p>
+        </div>
+        <div class="question-block">
+            <p><strong>12.</strong> Why is it better to use heading styles instead of manually formatting text to look like headings?</p>
+        </div>
+        <div class="question-block">
+            <p><strong>13.</strong> Describe how to add a page number to the bottom right corner of every page.</p>
+        </div>
+
+        <h3>PART D: APPLICATION (5 points)</h3>
+        <div class="question-block">
+            <p><strong>14.</strong> Imagine you are writing a book report. List 5 formatting steps you would take to make the report look professional and organized.</p>
+        `;
+    }
+
+    else if (section === "assessment2") {
+        content.innerHTML = `
+            <h1>TLE Assessment Quiz #2: Word Processing System</h1>
+            <p>
+
+    <!-- QUIZ 2 -->
+    <div class="quiz-container">
+        <h2>QUIZ 2: TABLES & DOCUMENT ORGANIZATION SUMMATIVE QUIZ</h2>
+        <div class="quiz-info">
+            <span>Total Points:</span> 30 | <span>Duration:</span> 30 mins<br>
+            <span>Target:</span> Learners who have completed lessons on tables, layout, and document structure
+        </div>
+
+        <h3>PART A: MULTIPLE CHOICE (1 point each)</h3>
+        <div class="question-block">
+            <p><strong>1.</strong> How do you select an entire table in MS Word?</p>
+            <ul>
+                <li>A) Click and drag across all cells</li>
+                <li>B) Click the table move handle in the top-left corner</li>
+                <li>C) Press Ctrl + A while inside the table</li>
+                <li>D) All of the above</li>
+            </ul>
+        </div>
+
+        <div class="question-block">
+            <p><strong>2.</strong> Which table feature lets you calculate totals or averages?</p>
+            <ul>
+                <li>A) Merge Cells</li>
+                <li>B) Table Formulas</li>
+                <li>C) Sort Table</li>
+                <li>D) Cell Shading</li>
+            </ul>
+        </div>
+
+        <div class="question-block">
+            <p><strong>3.</strong> What is the purpose of merging cells in a table?</p>
+            <ul>
+                <li>A) To make the table smaller</li>
+                <li>B) To create a single cell from multiple cells</li>
+                <li>C) To split one cell into many</li>
+                <li>D) To add borders to cells</li>
+            </ul>
+        </div>
+
+        <div class="question-block">
+            <p><strong>4.</strong> An automated Table of Contents relies on which feature?</p>
+            <ul>
+                <li>A) Manual page numbering</li>
+                <li>B) Heading styles applied to text</li>
+                <li>C) Bulleted lists</li>
+                <li>D) Custom margins</li>
+            </ul>
+        </div>
+
+        <div class="question-block">
+            <p><strong>5.</strong> When would you use columns in a document?</p>
+            <ul>
+                <li>A) To create a newsletter or brochure</li>
+                <li>B) To make text smaller</li>
+                <li>C) To add more images</li>
+                <li>D) To change page orientation</li>
+            </ul>
+        </div>
+
+        <h3>PART B: MATCHING (2 points each)</h3>
+        <p>Match the table action to its purpose:</p>
+        <table class="matching-table">
+            <thead>
+                <tr>
+                    <th>ACTION</th>
+                    <th>PURPOSE</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>6. Sort Table</td>
+                    <td>A) Adds color to the background of cells to make headers stand out</td>
+                </tr>
+                <tr>
+                    <td>7. Cell Shading</td>
+                    <td>B) Arranges rows in alphabetical or numerical order</td>
+                </tr>
+                <tr>
+                    <td>8. Table Borders</td>
+                    <td>C) Separates cells with lines for better readability</td>
+                </tr>
+                <tr>
+                    <td>9. Split Cells</td>
+                    <td>D) Divides one cell into two or more smaller cells</td>
+                </tr>
+                <tr>
+                    <td>10. Repeat Header Rows</td>
+                    <td>E) Makes table headers appear at the top of every page the table spans</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>PART C: SHORT ANSWER (4 points each)</h3>
+        <div class="question-block">
+            <p><strong>11.</strong> You need to create a table showing monthly test scores for 5 students across 4 subjects. Describe how you would set up and format the table to make it clear and easy to read.</p>
+        </div>
+        <div class="question-block">
+            <p><strong>12.</strong> Explain how to update an automated Table of Contents after adding new sections to a document.</p>
+        </div>
+        <div class="question-block">
+            <p><strong>13.</strong> What is the difference between a table and a list? Give one example of when you would use each.</p>
+        </div>
+
+        <h3>PART D: PRACTICAL SCENARIO (5 points)</h3>
+        <div class="question-block">
+            <p><strong>14.</strong> Your teacher asks you to create a document showing the class schedule for the semester. The schedule must include:</p>
+            <ul>
+                <li>Days of the week as column headers</li>
+                <li>Time slots as row headers</li>
+                <li>Subject names and room numbers in each cell</li>
+                <li>Totals for number of classes per day</li>
+            </ul>
+            <p>List the steps you would take to create and format this document.</p>
+        `;
+    }
+
+    else if (section === "assessment3") {
+        content.innerHTML = `
+            <h1>TLE Assessment Quiz #3: Word Processing System</h1>
+            <p>
+    <!-- QUIZ 3 -->
+    <div class="quiz-container">
+        <h2>QUIZ 3: ADVANCED FEATURES SUMMATIVE QUIZ</h2>
+        <div class="quiz-info">
+            <span>Total Points:</span> 35 | <span>Duration:</span> 40 mins<br>
+            <span>Target:</span> Learners who have completed lessons on advanced formatting, customization, and collaboration
+        </div>
+
+        <h3>PART A: MULTIPLE CHOICE (1 point each)</h3>
+        <div class="question-block">
+            <p><strong>1.</strong> What is a watermark?</p>
+            <ul>
+                <li>A) A colored background for the document</li>
+                <li>B) Text or an image that appears behind the main text</li>
+                <li>C) A type of font style</li>
+                <li>D) A tool to measure page size</li>
+            </ul>
+        </div>
+
+        <div class="question-block">
+            <p><strong>2.</strong> Which feature allows multiple people to work on the same document at the same time?</p>
+            <ul>
+                <li>A) Track Changes</li>
+                <li>B) Comments</li>
+                <li>C) Real-Time Collaboration (e.g., Google Docs)</li>
+                <li>D) Mail Merge</li>
+            </ul>
+        </div>
+
+        <div class="question-block">
+            <p><strong>3.</strong> What does "Track Changes" do?</p>
+            <ul>
+                <li>A) Records all edits made to the document so they can be reviewed</li>
+                <li>B) Automatically corrects spelling mistakes</li>
+                <li>C) Changes the layout of the document when edited</li>
+                <li>D) Tracks how long the document has been open</li>
+            </ul>
+        </div>
+
+        <div class="question-block">
+            <p><strong>4.</strong> Mail Merge is used to:</p>
+            <ul>
+                <li>A) Combine multiple documents into one</li>
+                <li>B) Create personalized copies of a document for different recipients</li>
+                <li>C) Merge tables and images into a single page</li>
+                <li>D) Combine text from different fonts</li>
+            </ul>
+        </div>
+
+        <div class="question-block">
+            <p><strong>5.</strong> Which feature lets you add notes or feedback to a document without changing the main text?</p>
+            <ul>
+                <li>A) Footnotes</li>
+                <li>B) Endnotes</li>
+                <li>C) Comments</li>
+                <li>D) Captions</li>
+            </ul>
+        </div>
+
+    <!-- PART B: TRUE OR FALSE -->
+    <div class="section-container">
+        <h2>PART B: TRUE OR FALSE (1 point each)</h2>
+        <p class="instructions">Write T for True and F for False.</p>
+
+        <div class="question-block">
+            <p><strong>6.</strong> You can customize the ribbon/menu in MS Word to show only the tools you use often.</p>
+        </div>
+
+        <div class="question-block">
+            <p><strong>7.</strong> Shapes and text boxes cannot be resized or moved once inserted.</p>
+        </div>
+
+        <div class="question-block">
+            <p><strong>8.</strong> Proofing tools include spelling check, grammar check, and word count.</p>
+        </div>
+
+        <div class="question-block">
+            <p><strong>9.</strong> A template is a pre-formatted document that you can use to create new documents quickly.</p>
+        </div>
+
+        <div class="question-block">
+            <p><strong>10.</strong> You cannot convert a word processing document to a PDF file.</p>
+        </div>
+    </div>
+
+    <!-- PART C: SHORT ANSWER -->
+    <div class="section-container">
+        <h2>PART C: SHORT ANSWER (5 points each)</h2>
+
+        <div class="question-block">
+            <p><strong>11.</strong> Describe how to use Mail Merge to create personalized invitation letters for 20 guests. List the key components you will need.</p>
+        </div>
+
+        <div class="question-block">
+            <p><strong>12.</strong> Explain when you would use "Track Changes" vs. "Comments" when working on a document with others.</p>
+        </div>
+
+        <div class="question-block">
+            <p><strong>13.</strong> You want to create a professional-looking brochure for your school’s sports day. What advanced features would you use to make the brochure visually appealing and organized?</p>
+        </div>
+    </div>
+
+    <!-- PART D: CRITICAL THINKING -->
+    <div class="section-container">
+        <h2>PART D: CRITICAL THINKING (7 points)</h2>
+
+        <div class="question-block">
+            <p><strong>14.</strong> Compare and contrast two popular word processing software (e.g., Microsoft Word and Google Docs). Discuss their key features, advantages, and disadvantages for students. When would you choose one over the other?</p>
+        `;
+    }
+
+    else if (section === "reference1") {
+        content.innerHTML = `
+            <h1>Reference </h1>
+            <p>   
+    <p><strong>Where I Gathered My Assessment and Activity Information</strong></p>
+    <div class="reference-list">
+        <p>The activities and assessments were based on:</p>
+        <ul>
+            <li>MATATAG Curriculum Guide for Technology and Livelihood Education</li>
+            <li>Classroom discussions</li>
+            <li>Standard lessons about word processing software</li> </p>
+        `;
+    }
+
+    
+    if (section === "content") {
+        content.innerHTML = `
+        <h2>Content</h2>
+    <p><p>A software that enables users to encode, create, save, store, and print text documents is called <strong>word processing software</strong>.</p>
+
+    <p>In your elementary years, particularly in grade 4, this word processing software was already introduced, and you were able to familiarize yourself with and utilize the said software. In this lesson, you will create a document using the features page breaks, table of contents, mail merge, and references.</p>
+
+    <h1>Open-source Word Processing Software</h1>
+    <p>The most commonly used word-processing software is Microsoft Word, which requires a paid license. However, there are so many open-source alternatives to licensed and paid processing software, and these are:</p>
+
+
+        <li><strong>1. LibreOffice Writer</strong> - This is a powerful suite and a successor to OpenOffice. It has so many features and a clean user interface. Its collaborating feature on cloud access is one of its major features.</li>
+        <li><strong>2. Apache OpenOffice Writer</strong> - On its free platform, one of the best provisions of this word processing software is the writer component for creating and editing documents.</li>
+        <li><strong>3. ONLYOFFICE</strong> - This is not fully free word processing software, but it offers collaborative editing suitable for team projects and document sharing.</li>
+        <li><strong>4. AbiWord</strong> - The best feature of this word processing software is its lightweight and fast processing features. Its simplicity makes this software the best option for basic document creation.</li>
+        <li><strong>5. Manuskript</strong> - This free software is for novel writers who need outlining, character development, and scene management.</li>
+        <li><strong>6. Calligra Words</strong> - This word-processing software is a part of the Calligra Suite. It provides a range of features for document creation and editing, along with support for various file formats.</li>
+        <li><strong>7. WPS Office Free Writer</strong> - This is part of the WPS Office package. This word processing software offers the same full features as the other open-source software.</li>></p> <br>
+        <p>
+        <h2>Page Breaks</h2>
+
+<p><strong>Page breaks</strong> is a word-processing software feature that allows the user to format the layout and apply a professional touch to text documents. Its uses and benefits are as follows:</p>
+
+<ol>
+    <li>Adds readability and organizes your document by having a logical document flow, controlling page layout, and balancing aesthetics.</li>
+    <li>Aids in formatting by adding section breaks, starting a new page, and organizing sections.</li>
+    <li>Enhances printing and makes it easier for reviewers to provide feedback.</li>
+</ol>
+
+<p>To open the page break options, just click the Layout tab, then click Breaks, or you may opt to just look and click this icon.</p>
+
+<p><h2>Steps to Create a Page Break in MS Word</h2>
+    <ol>
+        <li><strong>Open Your Document</strong><br>Start MS Word and open the document where you want to add a page break.</li>
+        <li><strong>Click Show/Hide Button</strong><br>Click Show/Hide button on the Home Tab to show the formatting marks in the document.</li>
+        <li><strong>Place Your Cursor</strong><br>Click at the point in your document where you want to start a new page. This could be at the end of a paragraph or section.</li>
+        <li><strong>Go to the Layout Tab</strong><br>At the top of the screen, click on the "Layout" tab. This tab has different options for arranging your document.</li>
+        <li><strong>Click on "Breaks"</strong><br>In the "Layout" tab, look for the "Page Setup" group. Here, you will find a button labeled "Breaks."</li>
+        <li><strong>Select "Page Break"</strong><br>Click on the "Breaks" button, and a drop-down menu will appear. From this menu, select "Page Break".<br>Short key: <span class="shortcut">Ctrl + Enter</span></li>
+        <li><strong>Check Your Work</strong><br>Scroll through your document to make sure the new page starts where you want it to. If you need to adjust it, you can always undo and try again.</li></p>
+ </p> <br>
+        <p>
+            <h1>Auto Table of Contents</h1>
+
+    <p><strong>Auto table of contents or TOC</strong> is a word processing software feature that enhances readability and aids in document navigation. Its uses and benefits are as follows:</p>
+
+    <ol>
+        <li>Ensures improved navigation by giving readers a quick overview of the contents and the specific sections.</li>
+        <li>Enhances readability by making the document easier to scan and digest.</li>
+        <li>Provides a professional look, giving a polished touch to the document.</li>
+        <li>Guarantees a time-saving aspect, eliminating efforts to generate and update lists.</li>
+    </ol>
+
+    <p>To open an auto table of contents (TOC), go to References, then click Table of Contents and choose an automatic style or you may opt to just look and click this icon.</p>
+
+<p><h2>Step of Creating an Auto Table of Contents in MS Word</h2>
+
+    <ol>
+        <li><strong>Open Your Document</strong><br>
+            Open the document where you want to add a Table of Contents (TOC).</li>
+
+        <li><strong>Apply Heading Styles</strong><br>
+            Go to the <span class="ribbon-tab">"Home"</span> tab on the Ribbon.<br>
+            In the <span class="ribbon-tab">"Styles"</span> group, choose a heading style (e.g., Heading 1, Heading 2, etc.)<br>
+            - <span class="style-type">Heading 1</span>: For main titles or chapter titles.<br>
+            - <span class="style-type">Heading 2</span>: For sub-titles or sections under the main title.<br>
+            - <span class="style-type">Heading 3</span>: For sub-sections under the sub-titles.</li>
+
+        <li><strong>Place your Table of Contents</strong><br>
+            Place your cursor where you want the TOC to appear (usually at the beginning of the document).</li>
+
+        <li><strong>Go to the Reference Tab</strong><br>
+            At the top of the screen, click on the <span class="ribbon-tab">"Reference"</span> tab. This tab helps you add special information to your document.</li>
+
+        <li><strong>Click on "Table of Contents"</strong><br>
+            In the <span class="ribbon-tab">"Reference"</span> tab, look for the <span class="ribbon-tab">"Table of Contents"</span> group. Here, you will find a button labeled "Table of Contents."</li>
+
+        <li><strong>Built-in "Table of Contents"</strong><br>
+            In the "Table of Contents" button, you will find options including built-in TOC, default TOC, different styled TOCs, and a manual table for easy editing.</li>
+
+        <li><strong>Update Automatically</strong><br>
+            Your TOC will now appear at the beginning of your document and will update automatically as you add or change headings.</li></p>
+
+</p> <br>
+        <p>
+        <h1>Mail Merge: Invitations & Bulk Documents with Just a Click</h1>
+
+    <div class="section">
+        <p>Mail Merge is a powerful feature in Microsoft Word that lets you create personalized letters, emails, labels, and envelopes efficiently. It automates bulk document creation while keeping content tailored to each recipient.</p>
+    </div>
+
+    <div class="section">
+        <h2>The Mail Merge Process</h2>
+        <ol>
+            <li><span class="highlight">Main Document</span>: Create a template with standard text that stays consistent for all recipients.</li>
+            <li><span class="highlight">Data Source</span>: Prepare a separate list (spreadsheet, database, or Word document) with variable details like names, addresses, etc.</li>
+            <li><span class="highlight">Merge Fields</span>: Insert placeholder "merge fields" in the template where variable information should appear – these link to your data source.</li>
+            <li><span class="highlight">The Merge</span>: Initiate the process to combine the template and data source. Word generates a personalized document for each recipient automatically.</li>
+        </ol>
+    </div>
+
+    <div class="section">
+        <h2>Benefits of Using Mail Merge</h2>
+        <ul>
+            <li><span class="highlight">Mass Personalization</span>: Send tailored messages to large audiences with consistent formatting.</li>
+            <li><span class="highlight">Increased Efficiency</span>: Design once, let Word handle repetition – saves significant time and effort.</li>
+            <li><span class="highlight">Reduced Errors</span>: Minimizes mistakes from manual data entry by using a centralized data source.</li>
+            <li><span class="highlight">Flexibility</span>: Works for letters, labels, envelopes, name tags, certificates, and more.</li>
+            <li><span class="highlight">Data Filtering & Sorting</span>: Target specific groups by filtering or sorting your recipient list before merging.</li>
+        </ul></p> <br>
+         <p>
+  <h1>References Feature in Word Processing Software</h1>
+        
+        <p>The References feature connects two key elements: <span class="key-point">in-text citations</span> and a <span class="key-point">bibliography or reference list</span>. It helps organize sources and ensure academic integrity in your work.</p>
+
+        <h2>Benefits of Using References in Word</h2>
+        <ul>
+            <li><span class="key-point">Establishes credibility</span>: Proper citations show research is supported by credible sources, strengthening arguments and demonstrating topic understanding.</li>
+            <li><span class="key-point">Combats plagiarism</span>: Ensures credit is given to original creators, helping avoid this serious academic offense.</li>
+            <li><span class="key-point">Enhances reader experience</span>: Allows readers to easily explore or verify information by identifying source origins.</li>
+            <li><span class="key-point">Improved organization</span>: Reference managers help keep sources structured, saving time and ensuring consistency.</li>
+            <li><span class="key-point">Automatic formatting</span>: Built-in styles (APA, MLA, Chicago, etc.) ensure correct citation and bibliography formatting.</li>
+        </ul>
+
+        <h2>Added Features</h2>
+        <ul>
+            <li><span class="key-point">Automatic updates</span>: Changes to in-text citations are reflected automatically in the bibliography, reducing errors.</li>
+            <li><span class="key-point">Easy management</span>: Efficiently insert citations, edit source details, add new entries, or remove unused ones while maintaining proper formatting.</li>
+        </p>`;
+    }
+
+    else if (section === "performance") {
+        content.innerHTML = `
+        <h2>Performance Standard</h2>
+        <p>
+        The learners convert number systems in practical scenarios
+        </p>`;
+    }
+
+    else if (section === "standard") {
+        content.innerHTML = `
+        <h2>Content Standard</h2>
+        <p>
+        Demonstrate an understanding of using productivity software
+        </p>`;
+    }
+
+    else if (section === "competencies") {
+        content.innerHTML = `
+        <h2>Learning Competencies</h2>
+        <p>
+        Create word documents with page breaks, auto tables of contents, mail merge, and references
+        </p>`;
+    }
+
+    else if (section === "objectives") {
+        content.innerHTML = `
+        <h2>Objectives</h2>
+        <p>
+        At the end of this lesson, you are expected to: </p> <br>
+        <p>
+         1. Cite examples of open-source word processing software. </p> <br>
+         <p>
+        2. Discuss the functions of page breaks, auto tables, mail merge, and referencing in word processing software. </p> <br>
+         <p>
+       3. Use page breaks, auto tables of contents, mail merge, and references in creating Word document. </p> <br>
+         <p>
+   4. Appreciate the use of page breaks, auto tables of contents, mail merge, and references.
+        </p>`;
+    }
+}
+
+</script>
+
+</body>
+</html>
+
